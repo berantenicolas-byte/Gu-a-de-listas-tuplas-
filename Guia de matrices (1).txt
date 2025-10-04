@@ -1,0 +1,405 @@
+
+
+def contarletras(c,l ):
+  cont=0
+  for i in c:
+    if l==i:
+      cont=cont+1
+      print (cont)
+  return cont
+
+cadena=input("Ingrese una cadena de caracteres ")
+letra=input("Ingrese la letra que quiere contar en la cadena ")
+print("La letra aparece ", contarletras(cadena,letra))
+
+from ast import Return
+def devtupla(t):
+  t1=(t[3:7])
+  return t1
+
+def tuplainvertida(t):
+  aux=[]
+  for i in range (6,-1, -1):
+    aux.append(t[i])
+  t1=tuple(aux)
+  return t1
+
+
+
+tupla=(2,5,1,4,0,3,8)
+print (devtupla(tupla))
+
+print(tuplainvertida(tupla))
+
+7.7.1
+
+def verificar(t):
+  b=True
+  for i in range(len(t)):
+    for j in range(i+1,len(t)):
+       if t[i]>t[j]:
+          b=False
+          break
+    if b==False:
+         break
+  return b
+
+tupla1=(1,2,3,4,5)
+t2=(1,2,3,4,6,5)
+print(verificar(tupla1))
+print(verificar(t2))
+
+
+7.7.2
+
+
+def verificar(t,t1):
+  b=False
+  for i in range(len(t)):
+    for j in range(len(t1)):
+       if t[i]==t1[j]:
+          b=True
+          break
+    if b==True:
+         break
+  return b
+
+
+def verificarCad(t,t1):
+  b=False
+  for i in t:
+    if i!="-":
+      for j in t1:
+        if j!="-":
+          if i==j:
+            b=True
+            break
+    if b==True:
+         break
+  return b
+
+tp1=(2,4)
+tp2=(5,4)
+tp3=(1,1)
+print(verificar(tp1,tp2))
+print(verificar(tp1,tp3))
+
+c1="3-4"
+c2="2-5"
+c3="4-4"
+print("verificando cadenas")
+print(verificarCad(c1,c2))
+print(verificarCad(c1,c3))
+
+7.7.3
+
+
+tupla=(("juan", "masc"), ("maru","fem"))
+l=[1,2,3]
+print(l)
+l1=l
+l1.append(8)
+print(l)
+
+
+
+7.7.4
+
+
+def escalar(v1, v2):
+    return sum(a*b for a, b in zip(v1, v2))
+
+print(escalar(v1, v2))  
+
+
+def son_ortogonales(v1, v2):
+    return producto_escalar(v1, v2) == 0
+
+print("¿Ortogonales?", son_ortogonales((1,2,3), (-2,1,0)))  
+
+
+def son_paralelos(v1, v2):
+    razones = []
+    for a, b in zip(v1, v2):
+        if b != 0:
+            razones.append(a/b)
+        elif a != 0:  
+            return False
+    return all(r == razones[0] for r in razones)
+
+print("¿Paralelos?", son_paralelos((1,2,3), (2,4,6))) 
+
+
+def norma(vector):
+    suma_cuadrados = sum(x**2 for x in vector)
+    return suma_cuadrados ** 0.5
+
+v = [3, 4]
+print("Norma del vector:", norma(v)) 
+
+
+7.7.5
+
+
+def es_primo(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+# a) Lista de primos
+def lista_primos(lista):
+    return [x for x in lista if es_primo(x)]
+
+# b) Sumatoria y promedio
+def sumatoria_promedio(lista):
+    suma = sum(lista)
+    promedio = suma / len(lista) if len(lista) > 0 else 0
+    return suma, promedio
+
+# c) Factoriales
+def factorial(n):
+    resultado = 1
+    for i in range(1, n + 1):
+        resultado *= i
+    return resultado
+
+def lista_factoriales(lista):
+    return [factorial(x) for x in lista]
+
+# Ejemplo de uso
+numeros = [2, 3, 4, 5, 6, 7]
+
+print("a) Primos:", lista_primos(numeros))
+print("b) Sumatoria y promedio:", sumatoria_promedio(numeros))
+print("c) Factoriales:", lista_factoriales(numeros))
+
+7.7.7
+
+def formatear_nombres(lista_personas):
+    lista_cadenas = [
+        f"{nombre} {inicial_s_nombre}. {apellido}" 
+        for apellido, nombre, inicial_s_nombre in lista_personas
+    ]
+    return lista_cadenas
+
+datos = [
+    ("García", "Ana", "M"),
+    ("Pérez", "Juan", "L"),
+    ("Rodríguez", "Laura", "C")
+]
+
+print(formatear_nombres(datos))
+
+7.7.6
+
+
+def clasificar_y_encontrar_multiplos(lista_numeros, k):
+
+    menores_a_k = []
+    mayores_a_k = []
+    iguales_a_k = []
+
+    for numero in lista_numeros:
+        if numero < k:
+            menores_a_k.append(numero)
+        elif numero > k:
+            mayores_a_k.append(numero)
+        else: 
+            iguales_a_k.append(numero)
+
+   
+    multiplos_de_k = [numero for numero in lista_numeros if numero % k == 0]
+    
+  
+    return menores_a_k, mayores_a_k, iguales_a_k, multiplos_de_k
+
+mi_lista = [5, 12, 3, 20, 7, 10, 8, 15, 7, 2]
+mi_k = 7
+
+menores, mayores, iguales, multiplos = clasificar_y_encontrar_multiplos(mi_lista, mi_k)
+
+print(f"Lista original: {mi_lista}")
+print(f"Número de referencia (k): {mi_k}\n")
+
+
+print(f"a) Menores a {mi_k}: {menores}")   
+print(f"   Mayores a {mi_k}: {mayores}")  
+print(f"   Iguales a {mi_k}: {iguales}")   
+
+
+print(f"\nb) Múltiplos de {mi_k}: {multiplos}") 
+
+7.7.7
+
+def formatear_nombres(lista_personas):
+
+    lista_cadenas = [
+        f"{nombre} {inicial_s_nombre}. {apellido}" 
+
+        for apellido, nombre, inicial_s_nombre in lista_personas
+    ]
+    
+    return lista_cadenas
+
+datos_entrada = [
+    ("García", "Ana", "M"),
+    ("Pérez", "Juan", "L"),
+    ("Rodríguez", "Laura", "C")
+]
+
+nombres_formateados = formatear_nombres(datos_entrada)
+
+print("Datos de entrada (tuplas):")
+for tupla in datos_entrada:
+    print(tupla)
+
+print("\nResultado (cadenas formateadas):")
+for cadena in nombres_formateados:
+    print(cadena)
+
+7.7.8
+
+#a
+def invertir_nueva(lista_original):
+    return lista_original[::-1]
+
+mi_lista = ['Di', 'buen', 'día', 'a', 'papa']
+lista_invertida = invertir_nueva(mi_lista)
+
+def invertir_in_place(lista_a_modificar):
+    lista_a_modificar.reverse()
+
+#b
+otra_lista = ['Di', 'buen', 'día', 'a', 'papa']
+invertir_in_place(otra_lista)
+
+
+
+7.7.9
+
+def empaquetar(lista):
+    if not lista:
+        return []
+
+    lista_empaquetada = []
+    
+    valor_actual = lista[0]
+    contador = 0
+    
+    for elemento in lista:
+        if elemento == valor_actual:
+            contador += 1
+        else:
+   
+            lista_empaquetada.append((valor_actual, contador))
+            
+            valor_actual = elemento
+            contador = 1
+            
+    
+    lista_empaquetada.append((valor_actual, contador))
+    
+    return lista_empaquetada
+
+
+datos = [1, 1, 1, 3, 5, 1, 1, 3, 3]
+
+
+resultado = empaquetar(datos)
+
+
+print(resultado) 
+
+
+7.7.10
+
+# a) Suma de Matrices
+def sumar_matrices(A, B):
+    """Suma dos matrices elemento a elemento."""
+    filas = len(A)
+    cols = len(A[0])
+    C = []
+
+    for i in range(filas):
+        fila_nueva = []
+        for j in range(cols):
+            fila_nueva.append(A[i][j] + B[i][j])
+        C.append(fila_nueva)
+    return C
+
+# b) Producto de Matrices
+def multiplicar_matrices(A, B):
+    """Multiplica dos matrices (A x B)."""
+    filas_A = len(A)
+    cols_A = len(A[0])
+    cols_B = len(B[0])
+
+    C = [[0] * cols_B for _ in range(filas_A)]
+
+    for i in range(filas_A):
+        for j in range(cols_B):
+            suma_producto = 0
+            for k in range(cols_A):
+                suma_producto += A[i][k] * B[k][j]
+            C[i][j] = suma_producto
+    return C
+
+# c) Eliminación Gaussiana (Triangular Superior)
+def eliminacion_gaussiana(matriz):
+    """Devuelve una matriz en forma triangular superior."""
+    M = [fila[:] for fila in matriz] 
+    filas = len(M)
+    cols = len(M[0])
+    
+    for k in range(min(filas, cols)):
+        pivote = M[k][k]
+        
+        if pivote == 0:
+            for i in range(k + 1, filas):
+                if M[i][k] != 0:
+                    M[k], M[i] = M[i], M[k]
+                    pivote = M[k][k]
+                    break
+            if pivote == 0:
+                continue
+
+        for i in range(k + 1, filas):
+            factor = M[i][k] / pivote
+            M[i][k] = 0
+            for j in range(k + 1, cols):
+                M[i][j] -= factor * M[k][j]
+
+    return M
+
+# d) Independencia Lineal
+def son_linealmente_independientes(vectores):
+    """Indica si un grupo de vectores (filas) es linealmente independiente."""
+    matriz_triangular = eliminacion_gaussiana(vectores)
+    
+    rango = 0
+    TOLERANCIA = 1e-9 
+    
+    for fila in matriz_triangular:
+     
+        if any(abs(x) > TOLERANCIA for x in fila):
+            rango += 1
+            
+   
+    return rango == len(vectores)
+
+
+
+A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+V_dep = [[1, 1], [2, 2]]
+V_indep = [[1, 0], [0, 1]] 
+
+print("--- Ejercicio 7.7.10: Resultados de Prueba ---")
+print(f"a) Suma (A+B): {sumar_matrices(A, B)}")
+print(f"b) Producto (A*B): {multiplicar_matrices(A, B)}")
+print(f"c) Triangular (A): {eliminacion_gaussiana(A)}")
+print(f"d) V_dep independientes?: {son_linealmente_independientes(V_dep)}")
+print(f"d) V_indep independientes?: {son_linealmente_independientes(V_indep)}")
